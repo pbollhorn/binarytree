@@ -18,16 +18,13 @@ function start() {
   tree.addItem(60);
   tree.addItem(80);
 */
-
-
 }
 
 /* A temporary function to build a tree manually.
- * 
+ *
  * To be replaced by calls to ```tree.addItem( )``` ASAP
  */
 function buildTreeManually(rootNode) {
-  
   rootNode.left = tree.createChild(30, rootNode);
   rootNode.right = tree.createChild(70, rootNode);
 
@@ -40,11 +37,11 @@ function buildTreeManually(rootNode) {
   let ltree1 = ltree.left;
   ltree1.left = tree.createChild(10, ltree1);
   ltree1.right = tree.createChild(25, ltree1);
-  
+
   let ltree2 = ltree.right;
   // ltree2 does not have a left-child yet
   ltree2.right = tree.createChild(45, ltree);
-  
+
   // now create the right subtree
   let rtree = rootNode.right;
   rtree.left = tree.createChild(60, rtree);
@@ -67,19 +64,40 @@ class BinaryTree {
       left: null,
       right: null,
       item: item,
-      height: 0
+      height: 0,
     };
   }
 
   /* TODO: Add more methods here: e.g. addItem( itemValue ) */
-
+  addItem(itemValue) {
+    let node = this.root;
+    while (node != null) {
+      if (itemValue < node.item) {
+        // Go left
+        if (node.left == null) {
+          const newNode = tree.createChild(itemValue, node);
+          node.left = newNode;
+          break;
+        }
+        node = node.left;
+      } else if (itemValue > node.item) {
+        // Go right
+        if (node.right == null) {
+          const newNode = tree.createChild(itemValue, node);
+          node.right = newNode;
+          break;
+        }
+        node = node.right;
+      }
+    }
+  }
 
   print() {
     // Print the tree in a nice way - by creating a (jagged) 2D array of the tree
     // each level (starting from root) is an array in the array that doubles in size from the previous level
 
     // breaks if the tree is too deep - but that's a problem for another day
-     
+
     // Use DFS to fill array with values
     const treeArray = [];
     let height = 0; // and while we're at it, calculate the height of the tree
@@ -95,7 +113,7 @@ class BinaryTree {
       }
       height = Math.max(height, depth);
       // insert this node value in the 2D array
-      if(!treeArray[depth]) treeArray[depth] = [];
+      if (!treeArray[depth]) treeArray[depth] = [];
       treeArray[depth][indent] = node.item;
       // visit its children - remember to double indent
       buildTreeArray(node.left, depth + 1, indent * 2);
@@ -149,15 +167,21 @@ class BinaryTree {
       for (let i = 0; i < values.length; i++) {
         // if both children are undefined, don't show any of then
         // if only one child is, show it as underscores _
-        const showUndefined = !values[i - (i % 2)] && !values[i - (i % 2) + 1] ? " " : "_";
+        const showUndefined =
+          !values[i - (i % 2)] && !values[i - (i % 2) + 1] ? " " : "_";
         // if depth is lowest (height-1) - pad values to two characters
-        if (depth == height)  {
-          treeString += String(values[i] ?? showUndefined.repeat(2)).padStart(2, " ");
+        if (depth == height) {
+          treeString += String(values[i] ?? showUndefined.repeat(2)).padStart(
+            2,
+            " "
+          );
           // and add a single space
           treeString += " ";
         } else {
           // otherwise center values in block of three
-          treeString += String(values[i] ?? showUndefined.repeat(3)).padEnd(2, " ").padStart(3, " ");
+          treeString += String(values[i] ?? showUndefined.repeat(3))
+            .padEnd(2, " ")
+            .padStart(3, " ");
 
           // and add twice the indentation of spaces + 1 in the middle
           treeString += " ".repeat(indent - 1);
