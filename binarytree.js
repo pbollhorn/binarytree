@@ -4,10 +4,10 @@ function start() {
   console.log("Ready.");
   let root = tree.createRootNode(50);
   // TODO: when the addItem function is working - remove this line:
-  buildTreeManually(root);
+  // buildTreeManually(root);
 
   // TODO when: the addItem function is working, comment these lines back in:
-  /*
+
   tree.addItem(30);
   tree.addItem(70);
   tree.addItem(20);
@@ -17,7 +17,6 @@ function start() {
   tree.addItem(45);
   tree.addItem(60);
   tree.addItem(80);
-*/
 }
 
 /* A temporary function to build a tree manually.
@@ -77,7 +76,7 @@ class BinaryTree {
         if (node.left == null) {
           const newNode = tree.createChild(itemValue, node);
           node.left = newNode;
-          break;
+          return;
         }
         node = node.left;
       } else if (itemValue > node.item) {
@@ -85,9 +84,12 @@ class BinaryTree {
         if (node.right == null) {
           const newNode = tree.createChild(itemValue, node);
           node.right = newNode;
-          break;
+          return;
         }
         node = node.right;
+      } else {
+        // duplicate value
+        return;
       }
     }
   }
