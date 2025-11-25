@@ -76,6 +76,7 @@ class BinaryTree {
         if (node.left == null) {
           const newNode = tree.createChild(itemValue, node);
           node.left = newNode;
+          this.maintain(node);
           return;
         }
         node = node.left;
@@ -84,6 +85,7 @@ class BinaryTree {
         if (node.right == null) {
           const newNode = tree.createChild(itemValue, node);
           node.right = newNode;
+          this.maintain(node);
           return;
         }
         node = node.right;
@@ -92,6 +94,38 @@ class BinaryTree {
         return;
       }
     }
+  }
+
+  updateHeight(node) {
+    // update the height of this node
+    let leftHeight = node.left ? node.left.height : -1;
+    let rightHeight = node.right ? node.right.height : -1;
+    node.height = Math.max(leftHeight, rightHeight) + 1;
+  }
+
+  maintain(node) {
+    this.updateHeight(node);
+    if (node.parent) {
+      this.maintain(node.parent);
+    }
+  }
+
+  dfs(node) {
+    if (!node) {
+      return;
+    }
+    console.log(node.item);
+    this.dfs(node.left);
+    this.dfs(node.right);
+  }
+
+  dfs_alt(node) {
+    if (!node) {
+      return;
+    }
+    this.dfs_alt(node.left);
+    console.log(node.item);
+    this.dfs_alt(node.right);
   }
 
   print() {
